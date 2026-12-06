@@ -849,7 +849,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.1)}
       <div class="fl"><input id="fName" placeholder=" " autocomplete="name" required><label for="fName">Your name</label></div>
       <div class="fl"><input id="fOrg" placeholder=" " autocomplete="organization"><label for="fOrg">Organisation</label></div>
       <div class="fl"><input id="fMail" type="email" placeholder=" " autocomplete="email" required><label for="fMail">Email</label></div>
-      <div class="fl"><select id="fType"><option>Stadium match or league</option><option>Music festival</option><option>Conference</option><option>Wedding</option><option selected>Marathon or run</option><option>Campus</option><option>Organisation or office</option><option>Heritage site or hotel</option><option>Something else</option></select><label for="fType">About</label></div>
+      <div class="fl"><input id="fPhone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel"><label for="fPhone">Phone (optional)</label></div>
+      <div class="fl full"><select id="fType"><option>Stadium match or league</option><option>Music festival</option><option>Conference</option><option>Wedding</option><option selected>Marathon or run</option><option>Campus</option><option>Organisation or office</option><option>Heritage site or hotel</option><option>Something else</option></select><label for="fType">About</label></div>
       <div class="fl"><input id="fPeople" placeholder=" " inputmode="numeric" value="20,000"><label for="fPeople">People per day</label></div>
       <div class="fl"><input id="fDays" placeholder=" " inputmode="numeric" value="1"><label for="fDays">Days</label></div>
       <div class="fl full"><textarea id="fNote" placeholder=" " rows="2"></textarea><label for="fNote">City, dates, anything else</label></div>
@@ -1234,12 +1235,12 @@ $("brief").addEventListener("submit",function(e){
   var L=["Hello Trash Company,","","I'm: "+v("fWho"),"About: "+v("fType"),"People per day: "+(pp?fmt(pp):"not sure yet"),"Days: "+(dd||"not sure yet")];
   if(pp&&dd)L.push("Rough waste estimate from your site: "+fmt(r3(pp*dd*RATE))+" kg");
   if(v("fNote"))L.push("Details: "+v("fNote"));
-  L.push("","From: "+v("fName")+(v("fOrg")?", "+v("fOrg"):""),"Reach me at: "+v("fMail"));
+  L.push("","From: "+v("fName")+(v("fOrg")?", "+v("fOrg"):""),"Reach me at: "+v("fMail")+(v("fPhone")?", "+v("fPhone"):""));
   var body=L.join("\n"),subj="Website enquiry: "+v("fWho")+", "+v("fType");
   function fallback(){$("briefTxt").textContent=body;$("mailIt").href="mailto:info@trashcompany.in?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);$("briefOut").hidden=false;$("fOk").hidden=true;$("copied").textContent="";$("briefOut").scrollIntoView({block:"nearest"})}
   if(!FORM_KEY)return fallback();
   var btn=$("fSend");btn.disabled=true;btn.textContent="Sending\u2026";
-  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:FORM_KEY,subject:subj,from_name:"Trash Company website",replyto:v("fMail"),name:v("fName"),email:v("fMail"),message:body,botcheck:""})})
+  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:FORM_KEY,subject:subj,from_name:"Trash Company website",replyto:v("fMail"),name:v("fName"),email:v("fMail"),phone:v("fPhone"),message:body,botcheck:""})})
     .then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;$("fOk").hidden=false;$("briefOut").hidden=true;$("brief").reset();$("fOk").scrollIntoView({block:"nearest"})})
     .catch(fallback).then(function(){btn.disabled=false;btn.textContent="Send to Trash Company"});
 });
